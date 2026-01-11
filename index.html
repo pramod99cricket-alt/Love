@@ -1,0 +1,303 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love 💖</title>
+
+<style>
+*{ box-sizing:border-box; }
+
+body{
+    margin:0;
+    font-family:'Comic Sans MS',cursive;
+    overflow:hidden;
+}
+
+/* COMMON */
+.page{
+    display:none;
+    height:100vh;
+    width:100vw;
+    position:relative;
+    text-align:center;
+    padding:20px;
+}
+.page.active{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+h1{
+    color:white;
+    text-shadow:2px 2px hotpink;
+    font-size:clamp(22px,6vw,40px);
+}
+
+/* FLOATING HEARTS */
+.heart{
+    position:fixed;
+    bottom:-20px;
+    font-size:20px;
+    animation:float 8s linear infinite;
+    opacity:.7;
+}
+@keyframes float{
+    to{ transform:translateY(-120vh); opacity:0;}
+}
+
+/* KISSING PANDA (BOTTOM LEFT) */
+.kiss-panda{
+    position:fixed;
+    bottom:10px;
+    left:10px;
+    width:80px;
+    z-index:999;
+}
+
+/* NAME PAGE */
+#namePage{
+    background:linear-gradient(135deg,#ffb6c1,#ff69b4);
+}
+input{
+    padding:12px;
+    font-size:18px;
+    border-radius:20px;
+    border:none;
+    outline:none;
+    text-align:center;
+    width:80%;
+    max-width:300px;
+}
+button{
+    padding:12px 30px;
+    margin-top:15px;
+    font-size:18px;
+    border-radius:30px;
+    border:none;
+    background:hotpink;
+    color:white;
+    cursor:pointer;
+}
+
+/* PAGE 1 */
+#page1{
+    background:linear-gradient(135deg,#ffb6c1,#ff69b4);
+}
+
+/* PAGE 2 */
+#page2{
+    background:#6b1f3a;
+}
+.gifts{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+.gift{
+    width:110px;
+    height:110px;
+    background:linear-gradient(135deg,#ff69b4,#ffc0cb);
+    border-radius:20px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    cursor:pointer;
+    animation:pulse 2s infinite;
+}
+@keyframes pulse{
+    50%{ transform:scale(1.1);}
+}
+
+/* ROUND PANDA FACE */
+.gift img{
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+/* BACK ARROW */
+.back{
+    position:absolute;
+    top:15px;
+    left:15px;
+    font-size:26px;
+    cursor:pointer;
+}
+
+/* MESSAGE */
+.message{
+    background:rgba(255,255,255,.92);
+    padding:20px;
+    border-radius:25px;
+    color:hotpink;
+    max-width:95%;
+    font-size:clamp(16px,4.5vw,24px);
+}
+
+#page3{ background:#ffd6e8; }
+#page4{ background:#ffe4ec; }
+#page5{ background:linear-gradient(135deg,#ffb6c1,#ff69b4); }
+
+/* FIREWORKS */
+canvas{
+    position:absolute;
+    top:0;
+    left:0;
+    pointer-events:none;
+}
+</style>
+</head>
+
+<body onclick="startMusic()">
+
+<!-- MUSIC -->
+<audio id="music" loop>
+ <source src="https://cdn.pixabay.com/audio/2023/03/06/audio_6f33d6b7c3.mp3">
+</audio>
+
+<!-- FIREWORKS -->
+<canvas id="fireworks"></canvas>
+
+<!-- KISSING PANDA (ALL PAGES) -->
+<img class="kiss-panda"
+src="https://media.tenor.com/6b8sZ0J3yqkAAAAi/panda-love.gif"
+alt="kissing panda">
+
+<!-- NAME PAGE -->
+<div class="page active" id="namePage">
+    <h1>Enter your name my love 💖</h1>
+    <input id="username" placeholder="Your name">
+    <button onclick="startSite()">Start 💕</button>
+</div>
+
+<!-- PAGE 1 -->
+<div class="page" id="page1">
+    <h1 id="loveText"></h1>
+    <img src="https://media.tenor.com/6b8sZ0J3yqkAAAAi/panda-love.gif"
+         style="width:180px;max-width:70%;">
+    <button onclick="go(2)">Yes, my love 💖</button>
+    <button onclick="alert('Wrong answer 😤')">Nooo 🙈</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+    <h1>Choose your gift 🎁</h1>
+    <div class="gifts">
+        <div class="gift" onclick="go(3)">
+            <img src="https://i.imgur.com/4AiXzf8.png" alt="panda">
+        </div>
+        <div class="gift" onclick="go(4)">
+            <img src="https://i.imgur.com/4AiXzf8.png" alt="panda">
+        </div>
+        <div class="gift" onclick="go(5)">
+            <img src="https://i.imgur.com/4AiXzf8.png" alt="panda">
+        </div>
+    </div>
+</div>
+
+<!-- GIFT 1 -->
+<div class="page" id="page3">
+    <div class="back" onclick="go(2)">⬅</div>
+    <div class="message">
+        Happy Birthday my love 💕<br>
+        I love you so much 😘💋
+    </div>
+    <img src="https://media.tenor.com/2roX3uxz_68AAAAi/cat-love.gif"
+         style="width:200px;max-width:80%;">
+</div>
+
+<!-- GIFT 2 -->
+<div class="page" id="page4">
+<div class="back" onclick="go(2)">⬅</div>
+<div class="message">
+Happy 21st Birthday my love 🎂💖<br><br>
+I love you so much 💕<br>
+You are my today 💫, my tomorrow 🌸 and my always 💍<br><br>
+Happy birthday to the person who makes me laugh in every situation 😄❤️<br>
+The girl who supported me in my lowest 🫂 and gave me motivation 🌈✨<br><br>
+Your smile is the happiest thing I can see in the world 😊💖<br>
+You are my heart ❤️ my soul 💫 my world 🌍<br>
+My happiness 😘 my joy 💕 my supporter 🤍<br>
+And my forever love 💍💞
+</div>
+</div>
+
+<!-- GIFT 3 -->
+<div class="page" id="page5">
+<div class="back" onclick="go(2)">⬅</div>
+<div class="message">
+Aaj chand bhi kuch khaas sa hai 🌙✨<br>
+Taaron ne pehni nayi roshni si hai ⭐💫<br>
+Shayad wajah sirf itni si hai 💖<br>
+Kyunki aaj janam kisi khaas ka hai 🎂🥰<br><br>
+Tere hasne se subah hoti hai ☀️😊<br>
+Aur baaton se shaam dhalti hai 🌸🌙<br>
+Meri har dua mein ek hi naam hai 🙏❤️<br>
+Aur aaj janamdin kisi aur ka nahi<br>
+<strong>Mere khaas ka hai 💕💍</strong>
+</div>
+</div>
+
+<script>
+let name="";
+
+function startSite(){
+ name=document.getElementById("username").value || "My Love";
+ document.getElementById("loveText").innerHTML=
+ `Do you love me, ${name}? 💖`;
+ go(1);
+ startFireworks();
+}
+
+function go(n){
+ document.querySelectorAll(".page")
+ .forEach(p=>p.classList.remove("active"));
+ document.getElementById("page"+n)
+ .classList.add("active");
+}
+
+function startMusic(){
+ let m=document.getElementById("music");
+ m.volume=0.9;
+ m.play();
+}
+
+/* HEARTS */
+setInterval(()=>{
+ let h=document.createElement("div");
+ h.className="heart";
+ h.innerHTML="💖";
+ h.style.left=Math.random()*100+"vw";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),8000);
+},600);
+
+/* SIMPLE FIREWORKS */
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+
+function startFireworks(){
+ setInterval(()=>{
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  for(let i=0;i<25;i++){
+    ctx.beginPath();
+    ctx.arc(Math.random()*canvas.width,
+            Math.random()*canvas.height/2,
+            3,0,Math.PI*2);
+    ctx.fillStyle="hotpink";
+    ctx.fill();
+  }
+ },700);
+}
+</script>
+
+</body>
+</html>
